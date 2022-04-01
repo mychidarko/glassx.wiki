@@ -99,3 +99,30 @@ export const ASYNC: Reducer<State, State> = async (state, payload) => {
   return { value };
 };
 ```
+
+## Reusing reducers
+
+One thing to note about `useReducer` is that after passing in your reducer the first time, GlassX saves the reducer in its private store. This means that the next that you want to use a reducer you've already passed into `useReducer`, you only need to call it by name.
+
+```ts
+// file1.tsx
+
+const INCREMENT: Reducer<State, null> = (state, payload = null) => {
+  return {count: state.count + 1};
+}
+
+const increaseCount = useReducer(INCREMENT);
+
+increaseCount();
+```
+
+In a different section, or even in that particular file, you can do this:
+
+```ts
+// file2.tsx
+
+// We pass in a string which is the name of the reducer
+const increaseCount = useReducer('INCREMENT');
+
+increaseCount();
+```

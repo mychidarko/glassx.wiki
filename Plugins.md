@@ -30,6 +30,8 @@ GlassX.store({
 - env: The environment you're building for - 'react' or 'react-native' `(default - 'react')`
 - key: The key to store the cache in `(default - 'glassx')`
 
+**Note that internals for NextJS and SSR have been handled in the plugin, as such, it is 100% compatible with SSR apps**
+
 Example:
 
 ```ts
